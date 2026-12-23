@@ -16,6 +16,7 @@ Update: 2025/05/17: We have created a repository for the paper titled *Diffmv: A
 - dgl==1.1.2
 - pyhealth==1.1.4
 - seaborn==0.13.0
+- scikit-learn v1.3.2
 
 ## Data Sets
 
@@ -64,3 +65,6 @@ Coming soon. We will update after conference ==KDD2025 (2025.08.09).==
 
 You could contact czhaobo@connect.ust.hk if you have any problems. If you want to make several collaboration in healthcare fields, please do not hesitate to send an email to him.
 
+# Note on F1-score
+
+The original experiments used scikit-learn v1.3.2, which contains a known bug (https://github.com/scikit-learn/scikit-learn/issues/26965?utm_source=chatgpt.com) in F1-score computation when zero_division=1. This bug can inflate sample-averaged F1 scores but does not affect Jaccard scores. It was fixed in v1.4 (https://github.com/scikit-learn/scikit-learn/pull/27577). We recommend using scikit-learn v1.4 or later for correct F1-score computation.
